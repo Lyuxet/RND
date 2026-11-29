@@ -58,6 +58,9 @@ class RemnawaveManager:
 
             print("CREATE Node...\n")
 
+            print("PROFILE UUID:", profile_uuid)
+            print("INBOUNDS UUID:", inbounds_uuid)
+
 
             response = requests.post(f"{PANEL_URL}/api/nodes",
                 headers={
@@ -93,6 +96,11 @@ class RemnawaveManager:
                 ]
                 }
             )
+
+            print("STATUS:", response.status_code)
+            print("RESPONSE:", response.text)
+
+            input("Введите что нибудь...")
             return True
         
         except requests.exceptions.Timeout:
