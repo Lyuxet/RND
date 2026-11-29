@@ -50,8 +50,11 @@ class RemnawaveManager:
             }
         )
 
-            inbound_uuid = response.json()["response"]["inbounds"][0]["uuid"]
+            inbounds_uuid = []
 
+
+            for inbound in response.json()["response"]["inbounds"]:
+                inbounds_uuid.append(inbound["uuid"])
 
             print("CREATE Node...\n")
 
@@ -75,9 +78,7 @@ class RemnawaveManager:
                 "nodeConsumptionMultiplier": 0,
                 "configProfile": {
                     "activeConfigProfileUuid": profile_uuid,
-                    "activeInbounds": [
-                    inbound_uuid
-                    ]
+                    "activeInbounds": inbounds_uuid
                 },
                 "providerUuid": None,
                 "tags": [],
