@@ -42,10 +42,6 @@ class NginxManager:
 
         self.config = self.path / domain
 
-        if self.config.exists():
-            print("[ERROR] Config already exists.")
-            return False
-
         self.config.write_text(config, encoding="utf-8")
 
         if not self.copy_zaglushka_to_var():
